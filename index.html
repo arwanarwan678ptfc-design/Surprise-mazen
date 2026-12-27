@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مفاجأة مازن</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#f3eaff,#fff);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#2b1a3d}
+h1{color:#7542aa;font-size:clamp(30px,8vw,50px);margin-bottom:15px}
+p{color:#5b4a6e;line-height:2;margin-bottom:30px}
+#msg{font-size:26px;font-weight:bold;min-height:80px;color:#824bc0;padding:0 10px}
+button{background:linear-gradient(45deg,#713bb2,#b47aff);color:white;border:0;padding:18px 45px;font-size:22px;font-weight:bold;border-radius:40px;cursor:pointer;box-shadow:0 10px 25px #824bc055}
+button:active{transform:scale(.95)}
+#count{margin-top:25px;color:#7a6a8c}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:99;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<h1>🎁 مفاجأة مازن</h1>
+<p>دوس على الزرار وشوف هيطلعلك إيه</p>
+<div id="msg">جاهز؟ 👀</div>
+<button onclick="surprise()">دوس هنا 🎉</button>
+<div id="count">عدد الدوسات: 0</div>
+<script>
+const msgs=[
+"إنت جامد 💪",
+"النهاردة يومك الحلو 🌟",
+"ضحكتك بتنور المكان 😄",
+"إنت صاحب موقع رسمي دلوقتي 💜",
+"كمل، إنت ماشي صح 🚀",
+"مفيش زيك اتنين 👑",
+"حظك النهاردة 100% 🍀",
+"إنت نجم TRIPLE M ⭐",
+"برافو عليك، عملت موقعين 🎉",
+"سر: دوس 10 مرات وشوف المفاجأة الكبيرة 👀"
+];
+let n=0;
+function surprise(){
+n++;
+document.getElementById("count").innerText="عدد الدوسات: "+n;
+document.getElementById("msg").innerText=
+n===10?"🎊 المفاجأة الكبيرة: إنت رسميًا مبرمج! 🎊":
+msgs[Math.floor(Math.random()*msgs.length)];
+for(let i=0;i<40;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#824bc0","#20c66a","#ffb020","#ff5a8a","#35a7ff"][i%5];
+c.style.animationDelay=(Math.random()*.5)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3200);
+}
+}
+</script>
+</body>
+</html>
